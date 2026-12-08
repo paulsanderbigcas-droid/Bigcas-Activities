@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lounge Dashboard</title>
+    <style>
+        body { font-family: "Segoe UI", Arial, sans-serif; background: #f4f6f9; color: #1f2937; margin: 0; }
+        header { background: #0f294a; color: #fff; padding: 18px 32px; display: flex; justify-content: space-between; align-items: center; }
+        .container { max-width: 800px; margin: 40px auto; background: #fff; padding: 32px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        h1 { color: #0f294a; margin-top: 0; }
+        button { padding: 8px 16px; background: #dc2626; color: #fff; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
+        button:hover { background: #b91c1c; }
+    </style>
+</head>
+<body>
+    <header>
+        <strong>NTC Members-Only Lounge</strong>
+        <form method="post" action="{% url 'logout' %}" style="margin: 0;">
+            {% csrf_token %}
+            <button type="submit">Log Out</button>
+        </form>
+    </header>
+
+    <div class="container">
+        <h1>Welcome, {{ request.user.username }}!</h1>
+        <p>You have successfully authenticated into the protected Members-Only Lounge Dashboard.</p>
+        <p><strong>Session Status:</strong> Active (Protected via <code>@login_required</code>)</p>
+    </div>
+</body>
+</html>
